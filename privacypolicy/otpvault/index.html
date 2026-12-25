@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for the OTP Vault browser extension by Anass Bounhar.">
+  <title>OTP Vault — Privacy Policy</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0;
+      font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      background: #f7f7f8;
+      color: #111827;
+    }
+    .container {
+      max-width: 900px;
+      margin: 32px auto;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      display: block;
+      margin: 0 auto 14px;
+      box-shadow: 0 12px 28px rgba(17, 24, 39, 0.32);
+    }
+    .doc-title {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4b5563;
+    }
+    h1, h2 {
+      line-height: 1.25;
+      margin-top: 0;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 1.25rem;
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    .muted {
+      color: #4b5563;
+      margin-bottom: 24px;
+    }
+    a {
+      color: #2563eb;
+      word-break: break-word;
+    }
+    @media (max-width: 640px) {
+      .container {
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <img class="logo" src="logo.png" alt="OTP Vault logo">
+    <p class="doc-title">Official Document</p>
+    <h1>OTP Vault — Privacy Policy</h1>
+    <p class="muted">Last updated: December 25, 2026</p>
+
+    <p>This Privacy Policy describes how the OTP Vault browser extension for Chrome and Edge ("the extension", "we", "us") handles information. By using the extension you agree to the practices described below.</p>
+
+    <h2>1. Information we DO NOT collect</h2>
+    <p>OTP Vault does not collect, store on our servers, or transmit any personal information about you. Specifically, we do not collect:</p>
+    <ul>
+      <li>Your name, email address, phone number, or any other contact information.</li>
+      <li>Your browsing history, cookies, or website content.</li>
+      <li>Your device identifiers or advertising IDs.</li>
+      <li>Crash reports, analytics events, usage telemetry, or diagnostics.</li>
+      <li>Account credentials for any online service. The extension has no accounts and no login with us.</li>
+    </ul>
+    <p>There is no remote backend for OTP Vault. We operate no analytics, advertising, crash-reporting, or tracking services.</p>
+
+    <h2>2. Information stored only on your device</h2>
+    <p>All vault data stays on your device. The extension uses the browser's local extension storage API (<code>chrome.storage.local</code>) so that your data never leaves your browser profile through this extension. Local-only data may include:</p>
+    <ul>
+      <li>Your encrypted authenticator entries (TOTP secrets and related labels such as issuer and account).</li>
+      <li>Encrypted vault material derived from your master password (including salts and cryptographic parameters).</li>
+      <li>A PIN-wrapped copy of the vault key used for day-to-day unlock (when you enable a PIN).</li>
+      <li>Local preferences such as theme, lock timeout, and favorites.</li>
+    </ul>
+    <p>You can remove all of this at any time by flushing the vault from the extension options, clearing the extension's storage in browser settings, or uninstalling the extension.</p>
+
+    <h2>3. Encryption</h2>
+    <p>Authenticator secrets and vault contents are encrypted on-device before they are written to storage:</p>
+    <ul>
+      <li>Your master password is used with Web Crypto (PBKDF2-SHA256 with a random salt and high iteration count) to derive a vault encryption key.</li>
+      <li>Vault data is encrypted with AES-GCM. Plaintext secrets are not written to storage.</li>
+      <li>An optional PIN wraps a copy of the vault key for faster unlock; the master password remains the sole source of the encryption key.</li>
+      <li>Decryption keys exist only in memory while the vault is unlocked and are cleared when the extension locks.</li>
+    </ul>
+    <p>We cannot recover your vault if you forget your master password. There is no cloud backup operated by us.</p>
+
+    <h2>4. No remote sync or network use for vault data</h2>
+    <p>OTP Vault does not sync your vault to any remote server, cloud account, or third-party service. The extension does not request host permissions for contacting websites on your behalf, and it does not upload your authenticator data.</p>
+    <p>Import and export (for example Bitwarden Authenticator–compatible JSON) happen as local file operations you initiate. Exported files are under your control; treat them as sensitive.</p>
+
+    <h2>5. Permissions</h2>
+    <p>The extension requests the <code>storage</code> permission so it can read and write encrypted vault data and preferences via <code>chrome.storage.local</code>. It does not request access to your browsing activity, tabs, downloads, identity, or arbitrary websites.</p>
+
+    <h2>6. Children</h2>
+    <p>The extension is suitable for general audiences and does not knowingly collect any information from anyone, including children under the age of 13.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>If we update this Privacy Policy, the new version will be published at this URL and the "Last updated" date at the top will change. Continued use of the extension after an update constitutes acceptance of the updated policy.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions about this Privacy Policy can be sent through GitHub:</p>
+    <ul>
+      <li>Extension repository: <a href="https://github.com/AnassBounhar/otpvault">https://github.com/AnassBounhar/otpvault</a> (open an issue)</li>
+      <li>Developer profile: <a href="https://github.com/AnassBounhar">https://github.com/AnassBounhar</a></li>
+    </ul>
+  </main>
+</body>
+</html>
